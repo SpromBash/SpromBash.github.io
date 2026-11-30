@@ -79,3 +79,12 @@ Visitada el 2026-11-30 con capturas durante el scroll. Cada sección es una "dia
 | 2026-11-30 | Botones en forma de píldora con el relleno del portfolio, y títulos de sección en mayúsculas de exhibición | Que las dos webs se sientan como una |
 | 2026-11-30 | `@view-transition { navigation: auto }` en las dos webs | Fundido al pasar de una a otra (mismo origen), sin JS |
 | 2026-11-30 | `scripts/compare-live.mjs` arreglado: buscaba `sitemap.xml` (MkDocs) y, con Astro, comprobaba **0 URLs** sin avisar. Ahora prueba `sitemap-0.xml` y falla si no encuentra URLs | Error real: el script daba por buena una comparación vacía |
+
+## Fase 4 · publicación
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 2026-11-30 | Repo **público** `SPROMbash/SPROMbash.github.io`; Pages con `build_type=workflow`, configurado **antes** del primer push | Así la primera ejecución ya publica (build 30 s + despliegue 10 s) |
+| 2026-11-30 | `capturas/` fuera del repo (`.gitignore`): 32 MB de capturas de trabajo; `prototipos/` sí entra (348 KB) | El repo queda ligero; los prototipos enseñan el proceso |
+| 2026-11-30 | `.gitattributes` con `eol=lf` | Windows convertía a CRLF; `sync:design` compara archivos y el repo debe tener LF |
+| 2026-11-30 | El README de htb-writeups (en inglés, como el resto del repo) se añade al PR #3 | Así se fusiona junto con el cambio que documenta |
