@@ -1,6 +1,6 @@
 # sprombash.github.io
 
-Portfolio de **Tecén Díaz Quintana** (SPROMbash): seguridad ofensiva, herramientas propias y desarrollo web.
+Portfolio de (SpromBash): seguridad ofensiva, herramientas propias y desarrollo web.
 
 🌐 **https://sprombash.github.io** · writeups en **https://sprombash.github.io/htb-writeups/** ([repo](https://github.com/SPROMbash/htb-writeups))
 
