@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+---
+<Base title="404 · No encontrado" description="Esta ruta no existe en el portfolio de Tecén Díaz Quintana. Vuelve al inicio o ve directo a los writeups de Hack The Box." noindex>
+  <section class="slide nf">
+    <div class="container">
+      <p class="meta meta--accent">HTTP 404</p>
+      <h1 class="display big">Ruta no<br />encontrada</h1>
+      <div class="term">
+        <div class="term__bar"><i></i><i></i><i></i><span class="meta">tecen@sprom: ~</span></div>
+        <div class="term__body">
+          <p class="term__line"><span class="t-prompt">$ </span>ffuf -u https://sprombash.github.io/FUZZ</p>
+          <p class="term__line t-fail">✗ 404: aquí no hay nada (ni siquiera un panel de login escondido)</p>
+          <p class="term__line t-ok">✓ prueba con el inicio o con los writeups</p>
+        </div>
+      </div>
+      <div class="ctas"><a class="btn btn--primary" href="/">Inicio <span class="arrow" aria-hidden="true">→</span></a><a class="btn btn--ghost" href={site.links.writeups}>Writeups <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .big { font-size: var(--text-display-lg); margin: 1rem 0 2rem; }
+  .term { max-width: 40rem; margin-bottom: 2rem; }
+</style>

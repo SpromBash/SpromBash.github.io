@@ -1,0 +1,111 @@
+---
+// "El mapa" (unseen.co): todo lo que he hecho como una red que se explora arrastrando.
+// La lista de nodos es HTML normal y funciona sin JS; el canvas se carga en diferido
+// (import dinámico) solo cuando la sección está a punto de verse.
+import { tools, webs, others, site } from "../site";
+import type { Machine } from "../lib/machines";
+import { dateLabel } from "../lib/machines";
+interface Props { machines: Machine[] }
+const { machines } = Astro.props;
+const nodes = [
+  ...tools.map((p) => ({ id: p.id, label: p.name, kind: "tool", tag: `Herramienta · ${p.status}`, desc: p.summary, href: p.repo ?? null, cta: p.repo ? "Ver en GitHub" : null })),
+  ...webs.map((p) => ({ id: p.id, label: p.name, kind: "web", tag: `Web · ${p.status}`, desc: p.summary, href: p.demo ?? p.repo ?? null, cta: "Ver demo" })),
+  ...others.map((p) => ({ id: p.id, label: p.name, kind: "app", tag: `App · ${p.status}`, desc: p.summary, href: p.repo ?? null, cta: "Ver en GitHub" })),
+  ...machines.map((m) => ({ id: m.slug, label: m.title, kind: "machine", tag: `Writeup · ${m.os} · ${m.difficulty} · ${dateLabel(m.date)}`, desc: m.techniques.join(" · "), href: m.url, cta: "Leer writeup" })),
+];
+const KIND = { tool: "Herramientas", web: "Webs", app: "Apps", machine: "Máquinas" } as const;
+---
+<section class="slide map" id="mapa" data-section-id="inicio" aria-labelledby="map-h">
+  <div class="container map__grid">
+    <div class="map__text">
+      <p class="meta meta--accent rv">El mapa</p>
+      <h2 class="display big rv" id="map-h">Todo,<br />conectado</h2>
+      <p class="rv">Cada nodo es una herramienta, una web o una máquina resuelta. Arrastra para girar el mapa y pulsa un nodo para abrir su ficha.</p>
+    </div>
+      <ul class="legend rv" aria-label="Nodos del mapa">
+        {Object.entries(KIND).map(([k, label]) => (
+          <li class="legend__g">
+            <span class:list={["meta", `k-${k}`]}>{label}</span>
+            <ul>{nodes.filter((n) => n.kind === k).map((n) => <li><button type="button" data-node={n.id} aria-pressed="false">{n.label}</button></li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    <div class="map__stage">
+      <canvas data-map aria-hidden="true"></canvas>
+      <p class="hint meta" aria-hidden="true">Arrastra · pulsa un nodo</p>
+      <aside class="panel" data-panel aria-live="polite" hidden>
+        <button class="panel__x" type="button" aria-label="Cerrar ficha">✕</button>
+        <p class="meta meta--accent" data-p-tag></p>
+        <h3 data-p-title></h3>
+        <p data-p-desc></p>
+        <a class="link-arrow" data-p-link href="#"><span data-p-cta></span> <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+  <script is:inline type="application/json" data-map-data set:html={JSON.stringify({ core: { id: "tecen", label: site.name.toLowerCase() }, nodes })} />
+</section>
+
+<style>
+  .map { overflow: hidden; }
+  .map__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "text stage" "legend stage"; column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .map__text { grid-area: text; align-self: end; } .legend { grid-area: legend; align-self: start; } .map__stage { grid-area: stage; }
+  .big { font-size: var(--text-display-lg); margin: 1rem 0 1.25rem; }
+  .map__text > p:not(.meta) { color: var(--color-text-muted); max-width: 44ch; }
+  .legend { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .legend__g > ul { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .legend .meta::before { content: "●"; margin-right: .4rem; }
+  .k-tool::before { color: var(--color-accent); } .k-machine::before { color: var(--color-success); } .k-web::before { color: var(--color-text); } .k-app::before { color: var(--color-insane); }
+  .legend button { font: 500 .75rem/1 var(--font-mono); padding: .55rem .7rem; min-height: 2.25rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text); cursor: pointer; transition: border-color var(--duration-base), color var(--duration-base); }
+  .legend button:hover, .legend button[aria-pressed="true"] { color: var(--color-accent-text); border-color: var(--color-accent); }
+  .map__stage { position: relative; aspect-ratio: 1; max-height: 82svh; width: 100%; }
+  canvas { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+  canvas:active { cursor: grabbing; }
+  .hint { position: absolute; left: 50%; bottom: .25rem; translate: -50% 0; white-space: nowrap; pointer-events: none; }
+  .panel { position: absolute; right: 0; bottom: 2.25rem; width: min(100%, 22rem); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 1.25rem 1.25rem 1.1rem; }
+  .panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .panel:not([hidden]) { animation: pop 500ms var(--ease-expo); } @keyframes pop { from { opacity: 0; transform: translateY(12px); } } }
+  .panel h3 { font: 700 1.4rem/1.1 var(--font-mono); margin: .5rem 2rem .5rem 0; overflow-wrap: anywhere; }
+  .panel p:not(.meta) { color: var(--color-text-muted); margin: 0 0 1rem; font-size: .95rem; }
+  .panel__x { position: absolute; top: .65rem; right: .65rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; }
+  .panel__x:hover { border-color: var(--color-accent); }
+  @media (max-width: 860px) { .map__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "stage" "legend"; } .map__stage { max-height: 70svh; } .panel { left: 0; right: 0; width: auto; bottom: 0; } }
+</style>
+
+<script>
+  import { RM } from "../scripts/ui";
+  import type { MapNode } from "../scripts/netmap";
+  type N = { id: string; label: string; kind: MapNode["kind"]; tag: string; desc: string; href: string | null; cta: string | null };
+  const sec = document.getElementById("mapa")!;
+  const D = JSON.parse(sec.querySelector("[data-map-data]")!.textContent!) as { core: { id: string; label: string }; nodes: N[] };
+  const byId = new Map(D.nodes.map((n) => [n.id, n]));
+  const panel = sec.querySelector<HTMLElement>("[data-panel]")!;
+  const btns = [...sec.querySelectorAll<HTMLButtonElement>("[data-node]")];
+  let map: { select(id: string): void; clear(): void } | null = null;
+  let opener: HTMLElement | null = null;
+
+  function show(id: string, from?: HTMLElement) {
+    const n = byId.get(id); if (!n) return;
+    opener = from ?? null;
+    panel.querySelector("[data-p-tag]")!.textContent = n.tag;
+    panel.querySelector("[data-p-title]")!.textContent = n.label;
+    panel.querySelector("[data-p-desc]")!.textContent = n.desc;
+    const a = panel.querySelector<HTMLAnchorElement>("[data-p-link]")!;
+    a.hidden = !n.href; if (n.href) a.href = n.href;
+    a.querySelector("[data-p-cta]")!.textContent = n.cta ?? "";
+    panel.hidden = false;
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.node === id)));
+  }
+  function hide() { panel.hidden = true; map?.clear(); btns.forEach((b) => b.setAttribute("aria-pressed", "false")); opener?.focus(); }
+  panel.querySelector(".panel__x")!.addEventListener("click", hide);
+  sec.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) hide(); });
+  btns.forEach((b) => b.addEventListener("click", () => { map?.select(b.dataset.node!); show(b.dataset.node!, b); }));
+
+  // Carga diferida: el código del canvas solo se descarga cuando la sección está cerca
+  new IntersectionObserver(async ([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const { netMap } = await import("../scripts/netmap");
+    const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 && innerWidth < 700;
+    const nodes: MapNode[] = [{ id: D.core.id, label: D.core.label, kind: "core" }, ...D.nodes.map((n) => ({ id: n.id, label: n.label, kind: n.kind }))];
+    map = netMap(sec.querySelector("canvas")!, nodes, { still: RM || lowEnd, onSelect: (n) => n.kind !== "core" && show(n.id) });
+  }, { rootMargin: "300px 0px" }).observe(sec);
+</script>

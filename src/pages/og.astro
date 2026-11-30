@@ -1,0 +1,39 @@
+---
+// Imagen para compartir (1200×630). webforge/scripts/check-site.mjs la captura y la guarda en public/og.png.
+// Sin cifras: no se regenera en cada despliegue y no debe quedarse desfasada.
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+---
+<Base title="OG" noindex bare>
+  <!-- La imagen para compartir siempre en oscuro (identidad de la marca), sea cual sea el tema del sistema -->
+  <script is:inline>document.documentElement.dataset.theme = "dark";</script>
+  <div id="og">
+    <div class="dots" aria-hidden="true"></div>
+    <p class="meta top">Tenerife · seguridad ofensiva · desarrollo web</p>
+    <div class="mid">
+      <p class="w">Rompo</p>
+      <p class="w ind">Construyo</p>
+      <p class="w acc">Diseño.</p>
+    </div>
+    <div class="bot"><p class="name">{site.fullName}</p><p class="meta">sprombash.github.io</p></div>
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="c3" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+      <circle cx="50" cy="50" r="49" fill="none" stroke="var(--color-border)" />
+      <text><textPath href="#c3" textLength="236" lengthAdjust="spacing">{site.nav.footer.stamp}</textPath></text>
+      <circle cx="50" cy="50" r="6" fill="var(--color-accent)" />
+    </svg>
+  </div>
+</Base>
+<style>
+  #og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--color-bg); padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.2px); background-size: 28px 28px; }
+  .top, .mid, .bot { position: relative; }
+  .top { font-size: 18px; color: var(--color-accent-text); }
+  .w { font: 700 120px/.94 var(--font-display); letter-spacing: -.045em; text-transform: uppercase; margin: 0; color: var(--color-text); }
+  .ind { padding-left: 80px; } .acc { color: var(--color-accent-text); }
+  .bot { display: flex; justify-content: space-between; align-items: end; }
+  .name { font: 700 30px/1 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+  .bot .meta { font-size: 18px; }
+  .seal { position: absolute; right: 72px; top: 150px; width: 180px; }
+  .seal text { font: 600 7.2px var(--font-mono); fill: var(--color-text); text-transform: uppercase; }
+</style>

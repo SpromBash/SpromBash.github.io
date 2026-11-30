@@ -1,0 +1,46 @@
+---
+// Cómo está hecha esta web: decisiones técnicas en lenguaje claro (y el sello, en grande).
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+const items = [
+  { t: "Estática y sin rastreadores", d: "HTML generado con Astro y servido por GitHub Pages. Sin cookies, sin analítica y sin formularios: no hay nada que guardar sobre ti." },
+  { t: "Una sola fuente para los writeups", d: "Las máquinas no se escriben a mano aquí: la web descarga en su construcción el machines.json que publica htb-writeups y se reconstruye sola cada día." },
+  { t: "Un sistema de diseño compartido", d: "Colores, fuentes, menú y pie salen de los mismos design-tokens que usa la web de writeups. Por eso parecen una sola web, aunque son dos proyectos." },
+  { t: "Animación con freno", d: "Si tu sistema pide reducir el movimiento, no hay intro, ni marquesina, ni giro del mapa: todo aparece quieto y completo. Nada interactivo bloquea el contenido." },
+  { t: "El mapa sin WebGL", d: "La red de nodos es un canvas 2D con perspectiva de unos pocos KB, que solo se descarga cuando llegas a esa sección. Todos sus nodos están también en una lista de botones." },
+  { t: "Fuentes en casa", d: "Space Grotesk, IBM Plex Sans y JetBrains Mono (licencia OFL) se sirven desde este dominio: tu navegador no habla con Google para pintar el texto." },
+  { t: "Sin flags, sin hashes, sin contraseñas", d: "Ni los writeups ni las demos de terminal publican flags, hashes, contraseñas ni IPs reales. Las demos son conceptuales: $TARGET y ███ en su lugar." },
+];
+---
+<Base title="Cómo está hecha esta web" description="Las decisiones técnicas detrás del portfolio de Tecén Díaz Quintana: web estática, sin rastreadores, accesible, con un sistema de diseño compartido.">
+  <section class="slide page">
+    <div class="container split">
+      <div class="split__sticky">
+        <p class="meta meta--accent">Detrás del telón</p>
+        <h1 class="display big">Cómo está<br />hecha esta<br />web</h1>
+        <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Sin flags, sin hashes, sin contraseñas">
+          <defs><path id="c2" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+          <circle cx="50" cy="50" r="49" fill="none" stroke="var(--color-border)" />
+          <text><textPath href="#c2" textLength="236" lengthAdjust="spacing">{site.nav.footer.stamp}</textPath></text>
+          <circle cx="50" cy="50" r="6" fill="var(--color-accent)" />
+        </svg>
+      </div>
+      <ol class="list">
+        {items.map((i, k) => <li class="rv"><span class="meta meta--accent">{String(k + 1).padStart(2, "0")}</span><h2>{i.t}</h2><p>{i.d}</p></li>)}
+        <li class="rv"><a class="btn" href="/">Volver al inicio <span class="arrow" aria-hidden="true">→</span></a></li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page { padding-top: 8rem; }
+  .big { font-size: var(--text-display-lg); margin: 1rem 0 2rem; }
+  .seal { width: 9rem; animation: spin 18s linear infinite; }
+  .seal text { font: 600 7.2px var(--font-mono); fill: var(--color-text); text-transform: uppercase; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { padding: 1.75rem 0; border-top: 1px solid var(--color-border); }
+  .list h2 { font: 700 clamp(1.25rem, 2.2vw, 1.6rem)/1.15 var(--font-display); text-transform: uppercase; margin: .5rem 0; }
+  .list p { color: var(--color-text-muted); margin: 0; max-width: 58ch; }
+</style>

@@ -1,0 +1,41 @@
+---
+// Cómo trabajo + stack: título fijo a la izquierda; cuatro principios grandes y numerados a la derecha.
+import { principles, stack } from "../site";
+---
+<section class="slide slide--alt" id="como-trabajo" data-section-id="inicio" aria-labelledby="how-h">
+  <div class="container split">
+    <div class="split__sticky rv">
+      <p class="meta meta--accent">Cómo trabajo</p>
+      <h2 class="display big" id="how-h">Método<br />antes que<br />magia</h2>
+    </div>
+    <div>
+      <ol class="pr">
+        {principles.map((p) => (
+          <li class="rv"><span class="n">{p.n}</span><div><h3>{p.title}</h3><p>{p.body}</p></div></li>
+        ))}
+      </ol>
+      <div class="stack rv" id="stack">
+        <h3 class="meta meta--accent">Stack · lo que uso de verdad</h3>
+        <dl>
+          {stack.map((g) => (<div><dt class="meta">{g.group}</dt><dd><ul class="chips">{g.items.map((i) => <li class="chip">{i}</li>)}</ul></dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .big { font-size: var(--text-display-lg); margin-top: 1rem; }
+  .pr { list-style: none; margin: 0; padding: 0; }
+  .pr li { display: grid; grid-template-columns: clamp(3.5rem, 8vw, 6rem) 1fr; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; border-top: 1px solid var(--color-border); }
+  .n { font: 700 clamp(2.25rem, 5vw, 3.75rem)/.9 var(--font-display); color: transparent; -webkit-text-stroke: 1px var(--color-text-muted); transition: color var(--duration-slow), -webkit-text-stroke-color var(--duration-slow); }
+  .pr li:hover .n { color: var(--color-accent-text); -webkit-text-stroke-color: var(--color-accent-text); }
+  h3 { font: 700 clamp(1.3rem, 2.4vw, 1.75rem)/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 .5rem; }
+  .pr p { color: var(--color-text-muted); margin: 0; max-width: 54ch; }
+  .stack { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+  .stack h3 { font: 500 var(--text-meta)/1.4 var(--font-mono); margin: 0 0 1.25rem; }
+  dl { margin: 0; display: grid; gap: 1rem; }
+  dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: baseline; }
+  dd { margin: 0; }
+  @media (max-width: 560px) { dl > div { grid-template-columns: 1fr; gap: .5rem; } }
+</style>

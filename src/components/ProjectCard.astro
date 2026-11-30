@@ -1,0 +1,48 @@
+---
+// Tarjeta de proyecto: inclinación y luz que siguen al cursor (solo con puntero fino y sin reduced-motion).
+import type { Project } from "../site";
+interface Props { p: Project; index?: number; compact?: boolean }
+const { p, index, compact = false } = Astro.props;
+const tone = p.statusTone === "dev" ? "status--dev" : p.statusTone === "info" ? "status--info" : "";
+---
+<article class:list={["card", { compact }]} data-tilt>
+  {index !== undefined && <span class="idx" aria-hidden="true">{String(index).padStart(2, "0")}</span>}
+  <div class="card__top">
+    <span class="meta meta--accent">{p.kind}</span>
+    <span class:list={["meta status", tone]}>{p.status}</span>
+  </div>
+  <h3>{p.name}</h3>
+  <p class="sum">{p.summary}</p>
+  {!compact && <ul class="details">{p.details.map((d) => <li>{d}</li>)}</ul>}
+  {compact && <ul class="details small">{p.details.slice(0, 2).map((d) => <li>{d}</li>)}</ul>}
+  <ul class="chips" aria-label="Tecnologías">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+  <div class="card__foot">
+    {p.note ? <span class="meta">{p.note}</span> : <span class="meta">{p.repo ? "Código abierto" : "Repositorio privado"}</span>}
+    <span class="links">
+      {p.demo && <a class="link-arrow" href={p.demo}>Ver demo <span aria-hidden="true">↗</span><span class="sr-only"> de {p.name}</span></a>}
+      {p.repo && <a class="link-arrow" href={p.repo}>GitHub <span aria-hidden="true">↗</span><span class="sr-only"> · repositorio de {p.name}</span></a>}
+    </span>
+  </div>
+</article>
+
+<style>
+  .card { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); padding: clamp(1.25rem, 3vw, 2rem); transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform var(--duration-slow) var(--ease-expo), border-color var(--duration-base), box-shadow var(--duration-slow); display: flex; flex-direction: column; }
+  .card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), var(--color-glow), transparent 60%); opacity: 0; transition: opacity var(--duration-slow); }
+  .card:hover { border-color: color-mix(in oklch, var(--color-accent) 55%, var(--color-border)); box-shadow: var(--shadow-lg); }
+  .card:hover::before { opacity: 1; }
+  .card > :not(.idx) { position: relative; }
+  .idx { position: absolute; right: clamp(1.25rem, 3vw, 2rem); bottom: 4.5rem; font: 700 clamp(4rem, 9vw, 7rem)/.8 var(--font-display); color: transparent; -webkit-text-stroke: 1px var(--color-border); letter-spacing: var(--tracking-display-tight); transition: -webkit-text-stroke-color var(--duration-slow); pointer-events: none; }
+  .card:hover .idx { -webkit-text-stroke-color: var(--color-accent); }
+  @media (max-width: 560px) { .idx { display: none; } }
+  .card__top { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  h3 { font: 700 clamp(1.6rem, 3.2vw, 2.2rem)/1 var(--font-mono); letter-spacing: -.02em; margin: 1rem 0 .6rem; overflow-wrap: anywhere; }
+  .compact h3 { font-size: 1.4rem; }
+  .sum { color: var(--color-text-muted); margin: 0 0 1.1rem; max-width: 54ch; }
+  .details { margin: 0 0 1.25rem; padding: 0; list-style: none; display: grid; gap: .45rem; max-width: 60ch; }
+  .details li { display: grid; grid-template-columns: 1.25rem 1fr; font-size: .95rem; }
+  .details.small li { font-size: .88rem; color: var(--color-text-muted); }
+  .details li::before { content: "→"; color: var(--color-accent-text); font-family: var(--font-mono); }
+  .card__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: auto; padding-top: 1.25rem; border-top: 1px dashed var(--color-border); }
+  .chips { margin-bottom: 1.25rem; }
+  .links { display: inline-flex; gap: 1.25rem; }
+</style>

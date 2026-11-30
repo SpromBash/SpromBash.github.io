@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.quality/
+.env
+.env.*
+
+# Capturas de trabajo de cada fase (pesadas; se quedan en local)
+capturas/

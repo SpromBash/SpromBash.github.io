@@ -1,0 +1,31 @@
+---
+// Cierre: "¿Hablamos?" a pantalla completa, con botones magnéticos.
+import { site, texts } from "../site";
+---
+<section class="slide contact" id="contacto" data-section-id="contacto" aria-labelledby="c-h">
+  <div class="container">
+    <p class="meta meta--accent rv">04 · Contacto</p>
+    <h2 class="display big rv" id="c-h">¿Hablamos?</h2>
+    <p class="txt rv">{texts.closing}</p>
+    <div class="ctas rv">
+      <a class="btn btn--primary magnet" href={site.links.linkedin}>LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost magnet" href={site.links.github}>GitHub <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { text-align: center; overflow: hidden; }
+  .big { font-size: clamp(3rem, 12.5vw, 10rem); margin: 1.25rem 0 0; }
+  .txt { color: var(--color-text-muted); max-width: 52ch; margin: 1.75rem auto 2.25rem; font-size: 1.05rem; }
+  .ctas { justify-content: center; }
+  .magnet { transition: transform 400ms var(--ease-expo), border-color var(--duration-base), color var(--duration-base); }
+</style>
+
+<script>
+  import { RM } from "../scripts/ui";
+  if (!RM && matchMedia("(pointer: fine)").matches) document.querySelectorAll<HTMLElement>(".magnet").forEach((b) => {
+    b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`; });
+    b.addEventListener("pointerleave", () => (b.style.transform = ""));
+  });
+</script>

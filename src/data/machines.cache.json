@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "generated": "2026-11-30T19:32:59.825Z",
+  "source": "local",
+  "machines": [
+    {
+      "slug": "oopsie",
+      "title": "Oopsie",
+      "os": "Linux",
+      "difficulty": "Very Easy",
+      "platform": "Starting Point",
+      "date": "2026-11-28",
+      "techniques": [
+        "IDOR",
+        "Cookie tampering",
+        "PHP reverse shell",
+        "SUID PATH hijacking"
+      ],
+      "url": "https://sprombash.github.io/htb-writeups/oopsie/"
+    },
+    {
+      "slug": "vaccine",
+      "title": "Vaccine",
+      "os": "Linux",
+      "difficulty": "Very Easy",
+      "platform": "Starting Point",
+      "date": "2026-11-25",
+      "techniques": [
+        "FTP anónimo",
+        "ZIP/MD5 cracking",
+        "SQLi PostgreSQL",
+        "sudo vi (GTFOBins)"
+      ],
+      "url": "https://sprombash.github.io/htb-writeups/vaccine/"
+    },
+    {
+      "slug": "three",
+      "title": "Three",
+      "os": "Linux",
+      "difficulty": "Very Easy",
+      "platform": "Starting Point",
+      "date": "2026-11-23",
+      "techniques": [
+        "Vhosts",
+        "S3 bucket misconfig",
+        "PHP webshell"
+      ],
+      "url": "https://sprombash.github.io/htb-writeups/three/"
+    },
+    {
+      "slug": "responder",
+      "title": "Responder",
+      "os": "Windows",
+      "difficulty": "Very Easy",
+      "platform": "Starting Point",
+      "date": "2026-11-18",
+      "techniques": [
+        "LFI",
+        "captura NTLM",
+        "WinRM"
+      ],
+      "url": "https://sprombash.github.io/htb-writeups/responder/"
+    }
+  ]
+}

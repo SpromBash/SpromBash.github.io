@@ -1,0 +1,29 @@
+---
+// Marquesina con las técnicas reales de los writeups (salen de machines.json: se actualiza sola).
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="marquee" role="region" aria-label="Técnicas que he practicado en los writeups">
+  <ul class="track">
+    {items.map((t) => <li lang="en">{t}</li>)}
+    {items.map((t) => <li lang="en" aria-hidden="true" class="dup">{t}</li>)}
+  </ul>
+  <ul class="track rev" aria-hidden="true">
+    {[...items].reverse().concat([...items].reverse()).map((t) => <li lang="en">{t}</li>)}
+  </ul>
+</div>
+
+<style>
+  .marquee { border-block: 1px solid var(--color-border); padding: 1.1rem 0; overflow: hidden; display: grid; gap: .6rem; background: var(--color-bg); position: relative; z-index: 1; }
+  .track { display: flex; width: max-content; gap: 2.5rem; margin: 0; padding: 0; list-style: none; animation: slide 48s linear infinite; }
+  .track.rev { animation-direction: reverse; animation-duration: 58s; }
+  .marquee:hover .track { animation-play-state: paused; }
+  li { font: 700 clamp(1.4rem, 3.6vw, 2.75rem)/1 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: 2.5rem; }
+  li::after { content: "✦"; color: var(--color-accent-text); font-size: .5em; }
+  .rev li { -webkit-text-stroke: 1px var(--color-text-muted); color: transparent; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: .75rem; padding-inline: 1rem; }
+    .dup, .rev { display: none; }
+  }
+</style>

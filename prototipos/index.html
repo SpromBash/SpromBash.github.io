@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · dos direcciones</title>
+<link rel="stylesheet" href="../design-tokens/tokens.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  main { min-height: 100svh; display: grid; align-content: center; padding: 4rem 0; }
+  h1 { font-size: var(--text-display-lg); margin: 1rem 0 2.5rem; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .card a.stretch::after { content: ""; position: absolute; inset: 0; }
+  .card h2 { font: 700 2rem/1 var(--font-display); text-transform: uppercase; margin: 1rem 0 .75rem; }
+  .card p { color: var(--color-text-muted); }
+  .tips { margin-top: 2rem; color: var(--color-text-muted); font-size: .95rem; }
+  code { font-family: var(--font-mono); color: var(--color-accent-text); }
+</style>
+</head>
+<body class="grid-dots">
+<main class="container">
+  <p class="meta meta--accent">Fase 1 · propuesta de diseño</p>
+  <h1 class="display">Dos direcciones</h1>
+  <div class="opts">
+    <article class="card" data-tilt>
+      <span class="meta meta--accent">A · inmersiva</span>
+      <h2><a class="stretch" href="a-inmersiva.html?intro" style="text-decoration:none">Mapa de red</a></h2>
+      <p>Secuencia de acceso (handshake), mapa de red 3D que se arrastra, sonido opcional y la cadena de ataque fijada en pantalla mientras haces scroll.</p>
+      <ul class="chips"><li class="chip">GSAP + ScrollTrigger</li><li class="chip">Lenis</li><li class="chip">Canvas 3D propio</li></ul>
+    </article>
+    <article class="card" data-tilt>
+      <span class="meta meta--accent">B · editorial animada</span>
+      <h2><a class="stretch" href="b-editorial.html?intro" style="text-decoration:none">Tipografía viva</a></h2>
+      <p>Cargador DECRYPTING con barrido por columnas, titulares enormes, marquesina de técnicas, terminal interactiva y pasos que se escriben al llegar. Sin 3D.</p>
+      <ul class="chips"><li class="chip">Lenis</li><li class="chip">CSS + APIs nativas</li><li class="chip">más ligera</li></ul>
+    </article>
+  </div>
+  <p class="tips">La intro sale una vez por sesión; para verla otra vez añade <code>?intro</code> a la dirección. Con «reducir movimiento» activado en el sistema, todo aparece estático.</p>
+</main>
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+</body>
+</html>

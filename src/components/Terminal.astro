@@ -1,0 +1,81 @@
+---
+// Terminal interactiva: whoami, projects, writeups, contact, help, clear (y algún guiño).
+// Accesible sin teclado: cada comando tiene su botón. La salida se anuncia (aria-live).
+import { site, tools, webs } from "../site";
+import type { Machine } from "../lib/machines";
+interface Props { machines: Machine[] }
+const { machines } = Astro.props;
+const data = {
+  place: site.place, links: site.links,
+  projects: [...tools, ...webs].map((p) => ({ name: p.name, summary: p.summary, repo: p.repo, status: p.status })),
+  machines: machines.slice(0, 6).map((m) => ({ title: m.title, url: m.url, os: m.os, difficulty: m.difficulty, date: m.date })),
+};
+const cmds = ["whoami", "projects", "writeups", "contact", "help"];
+---
+<div class="term" data-terminal>
+  <div class="term__bar"><i></i><i></i><i></i><span class="meta">tecen@sprom: ~</span></div>
+  <div class="term__body" data-scroll>
+    <div data-out aria-live="polite"></div>
+    <form class="term__input">
+      <label for="cmd" class="t-prompt">tecen@sprom:~$</label>
+      <input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="escribe help" enterkeyhint="send" />
+    </form>
+  </div>
+  <div class="term__chips" role="group" aria-label="Comandos rápidos">
+    {cmds.map((c) => <button type="button" data-cmd={c}>{c}</button>)}
+  </div>
+  <script is:inline type="application/json" data-terminal-data set:html={JSON.stringify(data)} />
+</div>
+
+<style>
+  .term__body { height: 19rem; overflow: auto; overscroll-behavior: contain; }
+  .term__input { display: flex; gap: .6rem; align-items: center; }
+  .term__input label { white-space: nowrap; }
+  .term__input input { flex: 1; min-width: 0; width: 0; background: transparent; border: 0; color: var(--color-text); font: inherit; padding: .1rem 0; caret-color: var(--color-accent-text); }
+  .term__input input::placeholder { color: var(--color-text-muted); }
+  .term__input input:focus { outline: none; }
+  .term:focus-within { border-color: color-mix(in oklch, var(--color-accent-text) 60%, var(--color-border)); }
+  .term__chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: .75rem 1.1rem; border-top: 1px solid var(--color-border); background: var(--color-surface); }
+  .term__chips button { font: 500 .78rem/1 var(--font-mono); padding: .6rem .8rem; min-height: 2.5rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; transition: border-color var(--duration-base), color var(--duration-base), transform var(--duration-base); }
+  .term__chips button:hover { border-color: var(--color-accent-text); color: var(--color-accent-text); transform: translateY(-2px); }
+</style>
+
+<script>
+  import { esc } from "../scripts/ui";
+  type D = { place: string; links: Record<string, string>; projects: { name: string; summary: string; repo?: string; status: string }[]; machines: { title: string; url: string; os: string; difficulty: string; date: string }[] };
+  document.querySelectorAll<HTMLElement>("[data-terminal]").forEach((root) => {
+    const D: D = JSON.parse(root.querySelector("[data-terminal-data]")!.textContent!);
+    const out = root.querySelector<HTMLElement>("[data-out]")!, box = root.querySelector<HTMLElement>("[data-scroll]")!, input = root.querySelector("input")!;
+    const link = (href: string, label: string) => `<a href="${href}">${esc(label)}</a>`;
+    const C: Record<string, () => string | null> = {
+      help: () => `<span class="t-hl">Comandos</span>\n  whoami     quién soy\n  projects   herramientas y webs\n  writeups   últimas máquinas\n  contact    dónde encontrarme\n  clear      limpiar la pantalla`,
+      whoami: () => `uid=1000(tecen) gid=1000(tecen) groups=pentest,tooling,web\n<span class="t-muted">Rompo cosas en laboratorio y después escribo por qué se rompieron.\nDesde ${D.place}.</span>`,
+      projects: () => D.projects.map((p) => `<span class="t-hl">${esc(p.name)}</span>  ${p.repo ? link(p.repo, "repo ↗") : `<span class="t-muted">${esc(p.status.toLowerCase())}</span>`}\n  <span class="t-muted">${esc(p.summary)}</span>`).join("\n"),
+      writeups: () => D.machines.map((m) => `${m.date}  ${link(m.url, m.title)}  <span class="t-muted">${m.os} · ${m.difficulty}</span>`).join("\n") + `\n<span class="t-muted">→ todas en </span>${link(D.links.writeups, "/htb-writeups/")}`,
+      contact: () => `linkedin  ${link(D.links.linkedin, "in/tecen-diaz")}\ngithub    ${link(D.links.github, "SPROMbash")}`,
+      ls: () => "proyectos/  writeups/  contacto.txt",
+      "cat contacto.txt": () => C.contact(),
+      clear: () => { out.innerHTML = ""; return null; },
+    };
+    const hist: string[] = []; let hi = 0;
+    function run(raw: string) {
+      const c = raw.trim(); if (!c) return;
+      hist.push(c); hi = hist.length;
+      out.insertAdjacentHTML("beforeend", `<p class="term__line"><span class="t-prompt">tecen@sprom:~$ </span>${esc(c)}</p>`);
+      const k = c.toLowerCase();
+      const r = /^sudo\b/.test(k)
+        ? `<span class="t-fail">tecen no está en el fichero sudoers. Este incidente será reportado.</span>\n<span class="t-muted">(Es broma. Aquí no hay nada que escalar: es una web estática.)</span>`
+        : C[k] ? C[k]() : `<span class="t-fail">${esc(c.split(" ")[0])}: comando no encontrado.</span> Prueba <span class="t-hl">help</span>.`;
+      if (r) out.insertAdjacentHTML("beforeend", `<div class="term__line">${r}</div>`);
+      box.scrollTop = box.scrollHeight;
+    }
+    root.querySelector("form")!.addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && hi > 0) { input.value = hist[--hi]; e.preventDefault(); }
+      if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] ?? ""; }
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-cmd]").forEach((b) => b.addEventListener("click", () => run(b.dataset.cmd!)));
+    // Primer comando automático cuando la terminal aparece en pantalla
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => run("whoami"), 300); } }, { threshold: 0.5 }).observe(root);
+  });
+</script>

@@ -1,0 +1,103 @@
+---
+// Último writeup como "demo viva" (rive.app): lista de pasos fija a la izquierda que se ilumina
+// según el paso que tienes en pantalla, y a la derecha cada paso con su terminal, que se escribe al llegar.
+import type { Machine } from "../lib/machines";
+import { dateLabel } from "../lib/machines";
+import { demos, autoDemo } from "../data/demos";
+import { site } from "../site";
+interface Props { machines: Machine[] }
+const [latest, ...rest] = Astro.props.machines;
+const steps = demos[latest.slug] ?? autoDemo(latest.techniques);
+const handmade = !!demos[latest.slug];
+---
+<section class="slide slide--alt" id="writeups" data-section-id="writeups" aria-labelledby="w-h">
+  <div class="container split">
+    <div class="split__sticky">
+      <p class="meta meta--accent rv">03 · Último writeup · {latest.os} · {latest.difficulty}</p>
+      <h2 class="display big rv" id="w-h">{latest.title}</h2>
+      <p class="date meta rv"><time datetime={latest.date}>{dateLabel(latest.date)}</time>{latest.platform && ` · ${latest.platform}`}</p>
+      <ol class="steps rv" aria-label="Pasos de la cadena de ataque">
+        {steps.map((s, i) => <li data-step={i}><a href={`#paso-${s.n}`}><span class="n">{s.n}</span><span><strong>{s.name}</strong><small>{s.hint}</small></span></a></li>)}
+      </ol>
+      <a class="btn rv" href={latest.url}>Leer el writeup completo <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> de {latest.title} (en inglés)</span></a>
+    </div>
+    <div class="col">
+      <p class="disclaimer meta">{handmade ? "Demo conceptual: sin IPs, flags ni credenciales. En rojo, lo que no funcionó." : "Resumen automático a partir de las técnicas del writeup."}</p>
+      {steps.map((s, i) => (
+        <article class="step rv" id={`paso-${s.n}`} data-step-block={i} aria-labelledby={`paso-${s.n}-h`}>
+          <h3 id={`paso-${s.n}-h`}><span>{s.n}</span> {s.name}</h3>
+          <div class="term">
+            <div class="term__bar"><i></i><i></i><i></i><span class="meta">{latest.slug} · {s.n}</span></div>
+            <div class="term__body" data-lines={JSON.stringify(s.lines)}>
+              {s.lines.map(([k, t]) => k === "p"
+                ? <p class="term__line"><span class="t-prompt">$ </span>{t}</p>
+                : <p class:list={["term__line", { "t-muted": k === "m", "t-ok": k === "o", "t-fail": k === "f" }]}>{t}</p>)}
+            </div>
+          </div>
+        </article>
+      ))}
+      {rest.length > 0 && (
+        <div class="prev rv">
+          <h3 class="meta">Anteriores</h3>
+          <ul>
+            {rest.slice(0, 3).map((m) => (
+              <li><a href={m.url}><span class="t">{m.title}</span><span class="meta">{m.os} · {m.difficulty}</span><span class="meta"><time datetime={m.date}>{dateLabel(m.date)}</time></span><span aria-hidden="true" class="ar">↗</span></a></li>
+            ))}
+          </ul>
+          <a class="link-arrow" href={site.links.writeups}>Todas las máquinas <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .big { font-size: var(--text-display-lg); margin-top: 1rem; }
+  .date { margin: .9rem 0 1.75rem; }
+  .steps { list-style: none; margin: 0 0 2rem; padding: 0; }
+  .steps a { display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; padding: .85rem 0; border-top: 1px solid var(--color-border); color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-slow), padding var(--duration-slow) var(--ease-expo); }
+  .steps li:last-child a { border-bottom: 1px solid var(--color-border); }
+  .steps .n { font: 500 .8rem/1 var(--font-mono); }
+  .steps strong { font: 600 1.1rem/1.2 var(--font-display); display: block; }
+  .steps small { display: block; font-size: .85rem; margin-top: .25rem; }
+  .steps li.is-active a { color: var(--color-text); padding-left: .5rem; }
+  .steps li.is-active .n { color: var(--color-accent-text); }
+  :global(html:not(.js)) .steps a { color: var(--color-text); }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .disclaimer { margin: 0; }
+  h3 { font: 700 clamp(1.3rem, 2.6vw, 1.8rem)/1 var(--font-display); text-transform: uppercase; margin: 0 0 .9rem; display: flex; gap: .75rem; align-items: baseline; }
+  h3 span { font: 500 .85rem/1 var(--font-mono); color: var(--color-accent-text); }
+  .step { scroll-margin-top: 6rem; }
+  .step .term__body { min-height: 11rem; font-size: .84rem; }
+  .prev ul { list-style: none; margin: .75rem 0 1.25rem; padding: 0; }
+  .prev li a { display: grid; grid-template-columns: 1fr auto auto 1.5rem; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--color-border); text-decoration: none; }
+  .prev li:last-child a { border-bottom: 1px solid var(--color-border); }
+  .prev .t { font: 700 1.25rem/1 var(--font-display); text-transform: uppercase; transition: transform var(--duration-slow) var(--ease-expo); }
+  .prev a:hover .t { transform: translateX(6px); color: var(--color-accent-text); }
+  .prev h3 { font: 500 var(--text-meta)/1.4 var(--font-mono); margin: 0; }
+  @media (max-width: 860px) { .steps { display: none; } .prev li a { grid-template-columns: 1fr auto; } .prev li a .meta:nth-of-type(2), .ar { display: none; } }
+</style>
+
+<script>
+  import { RM, typeLines, type Line } from "../scripts/ui";
+  const blocks = [...document.querySelectorAll<HTMLElement>("[data-step-block]")];
+  const items = [...document.querySelectorAll<HTMLElement>("[data-step]")];
+  const typed = new Set<HTMLElement>();
+  // El paso en el centro de la pantalla ilumina su entrada en la lista
+  const activeIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const i = Number((e.target as HTMLElement).dataset.stepBlock);
+    items.forEach((li, k) => li.classList.toggle("is-active", k <= i));
+  }), { rootMargin: "-40% 0px -50% 0px" });
+  blocks.forEach((b) => activeIO.observe(b));
+  // La terminal de cada paso se escribe la primera vez que aparece (con reduced-motion ya está escrita en el HTML)
+  if (!RM) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const body = (e.target as HTMLElement).querySelector<HTMLElement>("[data-lines]")!;
+      if (!e.isIntersecting || typed.has(body)) return;
+      typed.add(body); io.unobserve(e.target);
+      typeLines(body, JSON.parse(body.dataset.lines!) as Line[]);
+    }), { rootMargin: "0px 0px -25% 0px" });
+    blocks.forEach((b) => io.observe(b));
+  }
+</script>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecén · Dirección B, editorial</title>
+<meta name="description" content="Prototipo B del portfolio de Tecén: tipografía grande, marquesinas, terminal viva y scroll animado, sin 3D.">
+<link rel="stylesheet" href="../design-tokens/tokens.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  /* ---- Cargador DECRYPTING con barrido por columnas ---- */
+  .intro { position: fixed; inset: 0; z-index: var(--z-intro); display: grid; grid-template-columns: repeat(6, 1fr); pointer-events: auto; }
+  .intro__col { background: var(--color-surface); border-right: 1px solid var(--color-border); transition: transform 800ms var(--ease-expo); }
+  .intro.is-out .intro__col { transform: translateY(-101%); }
+  .intro.is-out .intro__col:nth-child(2) { transition-delay: 60ms; } .intro.is-out .intro__col:nth-child(3) { transition-delay: 120ms; }
+  .intro.is-out .intro__col:nth-child(4) { transition-delay: 180ms; } .intro.is-out .intro__col:nth-child(5) { transition-delay: 240ms; } .intro.is-out .intro__col:nth-child(6) { transition-delay: 300ms; }
+  .intro__txt { position: absolute; left: 1rem; right: 1rem; bottom: 1.5rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; transition: opacity 250ms; }
+  .intro.is-out .intro__txt { opacity: 0; }
+  .intro__pct { font: 700 clamp(4rem, 20vw, 14rem)/.8 var(--font-display); letter-spacing: var(--tracking-display-tight); font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
+  html.intro-on { overflow: hidden; }
+
+  /* ---- Hero editorial ---- */
+  .hero { position: relative; min-height: 100svh; padding: 5.5rem 0 2.5rem; display: grid; align-content: center; overflow: hidden; }
+  .spot { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(color-mix(in oklch, var(--color-accent) 70%, transparent) 1.2px, transparent 1.2px); background-size: var(--grid-size) var(--grid-size); -webkit-mask: radial-gradient(220px circle at var(--x, 70%) var(--y, 30%), #000, transparent 70%); mask: radial-gradient(220px circle at var(--x, 70%) var(--y, 30%), #000, transparent 70%); }
+  .hero h1 { font-size: clamp(3.25rem, min(12vw, 15svh), 9.5rem); margin: 1rem 0 1.75rem; }
+  .hero h1 .row { display: flex; align-items: flex-end; gap: clamp(.75rem, 2vw, 2rem); }
+  .hero h1 .mask { display: block; overflow: hidden; padding: .14em 0 .04em; margin-top: -.14em; }
+  .hero h1 .w { display: block; }
+  .js .hero h1 .w { transform: translateY(105%); }
+  .hero h1 .note { font: 500 clamp(.7rem, 1.1vw, .85rem)/1.3 var(--font-mono); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); text-transform: uppercase; max-width: 16ch; padding-bottom: .9em; }
+  .hero h1 .row:nth-child(2) { padding-left: clamp(0rem, 6vw, 6rem); }
+  .hero h1 .row:nth-child(3) .w { color: var(--color-accent-text); }
+  .hero__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+  .hero .lead { color: var(--color-text-muted); font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 50ch; margin: 0 0 1.75rem; }
+  .ctas { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .stamp { width: clamp(7rem, 12vw, 9.5rem); aspect-ratio: 1; animation: spin 18s linear infinite; }
+  .stamp:hover { animation-duration: 6s; }
+  .stamp text { font: 600 7.2px var(--font-mono); fill: var(--color-text); text-transform: uppercase; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  /* ---- Marquesina ---- */
+  .marquee { border-block: 1px solid var(--color-border); padding: 1.1rem 0; overflow: hidden; display: grid; gap: .6rem; background: var(--color-bg); }
+  .marquee__track { display: flex; width: max-content; gap: 2.5rem; animation: slide 38s linear infinite; }
+  .marquee__track.rev { animation-direction: reverse; animation-duration: 46s; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee span { font: 700 clamp(1.5rem, 4vw, 3rem)/1 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: 2.5rem; }
+  .marquee span::after { content: "✦"; color: var(--color-accent-text); font-size: .5em; }
+  .marquee__track.rev span { -webkit-text-stroke: 1px var(--color-text-muted); color: transparent; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---- Secciones ---- */
+  .sec { padding: var(--section-y) 0; }
+  .sec__head { margin-bottom: 2.5rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .about p:not(.meta) { color: var(--color-text-muted); font-size: 1.05rem; max-width: 52ch; }
+  .about .big { color: var(--color-text); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.5; }
+  .bigcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); }
+  .bigcard .idx { font: 700 var(--text-display-lg)/.8 var(--font-display); color: transparent; -webkit-text-stroke: 1px var(--color-border); letter-spacing: var(--tracking-display-tight); transition: color var(--duration-slow), -webkit-text-stroke-color var(--duration-slow); }
+  .bigcard:hover .idx { -webkit-text-stroke-color: var(--color-accent); }
+
+  /* ---- Writeup animado ---- */
+  .wtitle { font-size: var(--text-display-xl); margin: .5rem 0 2rem; }
+  .wtitle .o { color: transparent; -webkit-text-stroke: 1.5px var(--color-text); }
+  .wstep { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1rem, 3vw, 3rem); padding: 2rem 0; border-top: 1px solid var(--color-border); align-items: start; }
+  .wstep__n { font: 700 var(--text-display-md)/1 var(--font-display); color: var(--color-text-muted); transition: color var(--duration-slow); }
+  .wstep.in .wstep__n { color: var(--color-accent-text); }
+  .wstep h3 { font: 700 clamp(1.4rem, 3vw, 2rem)/1 var(--font-display); text-transform: uppercase; margin: .5rem 0 .4rem; }
+  .wstep > div:first-child p { color: var(--color-text-muted); margin: 0; }
+  .wstep .term__body { min-height: 9.5rem; padding: .9rem 1rem; font-size: .82rem; }
+  .js .rv { opacity: 0; transform: translateY(40px); transition: opacity 900ms var(--ease-expo), transform 900ms var(--ease-expo); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  .closing { padding: var(--section-y) 0; text-align: center; overflow: hidden; }
+  .closing .display { font-size: clamp(3rem, 12.5vw, 10rem); }
+  .closing p { color: var(--color-text-muted); max-width: 52ch; margin: 1.5rem auto 2rem; }
+  .magnet { transition: transform 400ms var(--ease-expo); }
+
+  @media (max-width: 860px) {
+    .about, .wstep, .hero__bottom { grid-template-columns: 1fr; }
+    .stamp { justify-self: end; margin-top: -1rem; }
+    .bigcard { grid-template-columns: 1fr; }
+    .bigcard .idx { display: none; }
+    .hero h1 .note { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    .marquee__track [aria-hidden] { display: none; }
+    .stamp { animation: none; }
+  }
+</style>
+</head>
+<body class="grid-dots">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.body.classList.add("js");</script>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="intro" id="intro" hidden role="status" aria-label="Cargando">
+  <div class="intro__col"></div><div class="intro__col"></div><div class="intro__col"></div><div class="intro__col"></div><div class="intro__col"></div><div class="intro__col"></div>
+  <div class="intro__txt">
+    <div><p class="meta meta--accent">Decrypting…</p><p class="intro__pct"><span id="pct">00</span><small style="font-size:.4em">%</small></p></div>
+    <button class="icon-btn intro__skip" type="button">Saltar · Esc</button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#inicio">tecen<b>@</b>sprom</a>
+    <nav aria-label="Principal"><ol>
+      <li><a href="#inicio" aria-current="page"><span>01</span>Inicio</a></li>
+      <li><a href="#proyectos"><span>02</span>Proyectos</a></li>
+      <li><a href="#writeups"><span>03</span>Writeups</a></li>
+      <li><a href="#contacto"><span>04</span>Contacto</a></li>
+    </ol></nav>
+    <span class="meta" aria-hidden="true">Tenerife · 28°N</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="inicio">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="container">
+      <p class="meta meta--accent">Tecén · seguridad ofensiva · desarrollo web</p>
+      <h1 class="display" aria-label="Rompo, construyo, diseño.">
+        <span class="row" aria-hidden="true"><span class="mask"><span class="w">Rompo</span></span><span class="note">máquinas de Hack&nbsp;The&nbsp;Box →</span></span>
+        <span class="row" aria-hidden="true"><span class="mask"><span class="w">Construyo</span></span><span class="note">herramientas propias →</span></span>
+        <span class="row" aria-hidden="true"><span class="mask"><span class="w">Diseño.</span></span><span class="note">webs como esta ↓</span></span>
+      </h1>
+      <div class="hero__bottom">
+        <div>
+          <p class="lead">Soy Tecén, desde Tenerife. Resuelvo máquinas de Hack The Box y documento cada paso, también lo que falla. Lo que repito lo convierto en herramientas propias, y diseño webs rápidas y accesibles. Esta, por ejemplo.</p>
+          <div class="ctas">
+            <a class="btn btn--primary" href="#proyectos">Ver proyectos <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://sprombash.github.io/htb-writeups/">Leer writeups <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <svg class="stamp" viewBox="0 0 100 100" role="img" aria-label="Sin flags, sin hashes, sin contraseñas">
+          <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <circle cx="50" cy="50" r="49" fill="none" stroke="var(--color-border)"/>
+          <text><textPath href="#circ" textLength="236" lengthAdjust="spacing">Sin flags · sin hashes · sin contraseñas ·</textPath></text>
+          <circle cx="50" cy="50" r="6" fill="var(--color-accent)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Técnicas que he practicado">
+    <div class="marquee__track" id="mq1"></div>
+    <div class="marquee__track rev" id="mq2" aria-hidden="true"></div>
+  </div>
+
+  <section class="sec" id="sobre-mi" aria-labelledby="about-h">
+    <div class="container about">
+      <div class="rv">
+        <p class="meta meta--accent">01 · Sobre mí</p>
+        <h2 class="h2" id="about-h">whoami</h2>
+        <p class="big">Aprendo seguridad ofensiva como se aprende de verdad: probando, equivocándome y apuntando por qué.</p>
+        <p>Cada máquina que resuelvo acaba en un writeup con el razonamiento completo: qué probé, qué no funcionó y qué aprendí. Cuando una tarea se repite, la automatizo; así nacieron mis herramientas. Y como me gusta tanto el lado que rompe como el que construye, también diseño y programo webs, con cuidado por la velocidad, la accesibilidad y los detalles.</p>
+      </div>
+      <div class="term rv" id="term">
+        <div class="term__bar"><i></i><i></i><i></i><span class="meta">tecen@sprom: ~</span></div>
+        <div class="term__body" style="max-height:22rem;overflow:auto"><div class="term__out" aria-live="polite"></div>
+          <form class="term__input"><label for="cmd" class="t-prompt">tecen@sprom:~$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="escribe help" aria-describedby="cmd-help"></form>
+        </div>
+        <div class="term__chips" id="cmd-help" aria-label="Comandos rápidos">
+          <button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="writeups">writeups</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="help">help</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="proyectos">
+    <div class="container">
+      <div class="sec__head rv"><p class="meta meta--accent">02 · Proyectos</p><h2 class="h2">Herramientas que uso</h2></div>
+      <article class="card bigcard rv" data-tilt id="card"></article>
+    </div>
+  </section>
+
+  <section class="sec" id="writeups" aria-labelledby="w-h">
+    <div class="container">
+      <p class="meta meta--accent rv">03 · Último writeup · Linux · Very Easy · 2026-11-28</p>
+      <h2 class="display wtitle rv" id="w-h">Oops<span class="o">ie</span></h2>
+      <div id="wsteps"></div>
+      <p style="margin-top:2rem"><a class="btn" href="https://sprombash.github.io/htb-writeups/oopsie/">Leer el writeup completo <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="closing" id="contacto">
+    <div class="container">
+      <p class="meta meta--accent">04 · Contacto</p>
+      <h2 class="display rv">¿Hablamos?</h2>
+      <p class="rv">¿Te interesa lo que hago, quieres comentar un writeup o tienes un proyecto en mente? Escríbeme por LinkedIn o echa un vistazo a mi código en GitHub.</p>
+      <div class="ctas rv" style="justify-content:center">
+        <a class="btn btn--primary magnet" href="https://www.linkedin.com/in/tecen-diaz">LinkedIn <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost magnet" href="https://github.com/SPROMbash">GitHub <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="container"><span class="meta">Prototipo B · editorial animada</span><a class="meta" href="index.html">← Volver a las direcciones</a></div></footer>
+
+<script src="shared/data.js"></script>
+<script src="shared/common.js"></script>
+<script src="shared/vendor/lenis.min.js"></script>
+<script>
+(() => {
+  const { RM, $, $$, esc, typeLines } = UI, S = SITE;
+
+  // Marquesina con las técnicas reales de los writeups
+  const items = S.techniques.map((t) => `<span lang="en">${esc(t)}</span>`).join("");
+  $("#mq1").innerHTML = items + `<span aria-hidden="true" style="display:contents">${items}</span>`;
+  $("#mq2").innerHTML = items + items;
+  if (RM) $("#mq1").innerHTML = items;
+
+  // Tarjeta grande
+  const t = S.tools[1];
+  $("#card").innerHTML = `<span class="idx" aria-hidden="true">01</span><div>
+    <div class="card__top"><span class="meta meta--accent">${t.kind}</span><span class="meta status">${t.status}</span></div>
+    <h3>${t.name}</h3><p>${esc(t.summary)}</p>
+    <ul class="details">${t.details.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+    <ul class="chips">${t.stack.map((s) => `<li class="chip">${s}</li>`).join("")}</ul>
+    <div class="card__foot"><span class="meta">Solo lectura · objetivos autorizados</span><a class="link-arrow" href="${t.repo}">Ver en GitHub <span aria-hidden="true">↗</span></a></div></div>`;
+
+  // Writeup: cada paso con su mini terminal, que se escribe al entrar en pantalla
+  $("#wsteps").innerHTML = S.demo.steps.map((s, i) => `<article class="wstep rv" data-i="${i}">
+    <div><span class="wstep__n">${s.n}</span><h3>${s.name}</h3><p>${s.hint}</p></div>
+    <div class="term"><div class="term__bar"><i></i><i></i><i></i><span class="meta">oopsie · ${s.n}</span></div><div class="term__body"></div></div></article>`).join("");
+
+  UI.terminal($("#term"));
+
+  if (RM) { $$(".wstep").forEach((w) => typeLines($(".term__body", w), S.demo.steps[w.dataset.i].lines)); return; }
+
+  // Aparición al hacer scroll (IntersectionObserver nativo: sin GSAP en esta dirección)
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target);
+    if (e.target.classList.contains("wstep")) typeLines($(".term__body", e.target), S.demo.steps[e.target.dataset.i].lines, { speed: 10, pause: 160 });
+    if (e.target.id === "term") setTimeout(() => $(".term__chips [data-cmd=whoami]").click(), 400);
+  }), { rootMargin: "0px 0px -15% 0px" });
+  $$(".rv").forEach((el) => io.observe(el));
+
+  // Scroll suave
+  const lenis = new Lenis({ lerp: .1, autoRaf: true });
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { const el = $(a.getAttribute("href")); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -60 }); } }));
+
+  // Foco de luz en la retícula que sigue al cursor
+  const hero = $(".hero");
+  hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--x", `${e.clientX - r.left}px`); hero.style.setProperty("--y", `${e.clientY - r.top}px`); $(".spot").style.setProperty("--x", `${e.clientX - r.left}px`); $(".spot").style.setProperty("--y", `${e.clientY - r.top}px`); });
+
+  // Botones magnéticos
+  if (matchMedia("(pointer: fine)").matches) $$(".magnet").forEach((b) => {
+    b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener("pointerleave", () => (b.style.transform = ""));
+  });
+
+  // Menú: sección actual
+  const secs = $$("main section[id]");
+  const navIO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const id = e.target.id === "sobre-mi" ? "inicio" : e.target.id; $$(".nav ol a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + id)); }), { rootMargin: "-50% 0px -50% 0px" });
+  secs.forEach((s) => navIO.observe(s));
+
+  // Cargador DECRYPTING 0–100 % y entrada del titular
+  UI.intro($("#intro"), (finish) => {
+    const t0 = performance.now(), dur = 1300;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); $("#pct").textContent = String(Math.round(e * 100)).padStart(2, "0"); p < 1 ? requestAnimationFrame(step) : setTimeout(finish, 180); };
+    requestAnimationFrame(step);
+  });
+  document.addEventListener("intro:done", () => {
+    $$(".hero h1 .w").forEach((w, i) => w.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], { duration: 1100, delay: 150 + i * 110, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" }));
+    $$(".hero .note, .hero .lead, .hero .ctas, .stamp").forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 600 + i * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+  }, { once: true });
+})();
+</script>
+</body>
+</html>

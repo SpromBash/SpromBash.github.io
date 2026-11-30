@@ -1,0 +1,50 @@
+---
+// Pie compartido. El sello "Sin flags · sin hashes · sin contraseñas" vive aquí (no en el hero).
+import { site } from "../site";
+const { footer, social, nav } = site.nav;
+const year = new Date().getFullYear();
+const href = (h: string) => (h.startsWith("/htb-writeups") ? site.url + h : h);
+---
+<footer class="foot">
+  <div class="container foot__grid">
+    <div class="foot__id">
+      <p class="foot__name">{site.fullName}</p>
+      <p class="meta">Tenerife · seguridad ofensiva · desarrollo web</p>
+    </div>
+    <nav aria-label="Pie">
+      <ul>
+        {nav.map((i) => <li><a href={href(i.href)}><span class="meta meta--accent" aria-hidden="true">{i.n}</span> {i.label}</a></li>)}
+        <li><a href={footer.howItsMade.href}>{footer.howItsMade.label}</a></li>
+      </ul>
+    </nav>
+    <ul class="foot__social">
+      {social.map((s) => <li><a class="link-arrow" href={s.href}>{s.label} <span aria-hidden="true">↗</span></a></li>)}
+    </ul>
+    <a class="stamp" href={footer.howItsMade.href} aria-label="Sin flags, sin hashes, sin contraseñas: cómo está hecha esta web">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+        <circle cx="50" cy="50" r="49" fill="none" stroke="var(--color-border)" />
+        <text><textPath href="#circ" textLength="236" lengthAdjust="spacing">{footer.stamp}</textPath></text>
+        <circle cx="50" cy="50" r="6" fill="var(--color-accent)" />
+      </svg>
+    </a>
+  </div>
+  <div class="container foot__legal">
+    <p class="meta">© {year} {site.fullName}</p>
+    <p class="meta">Sin cookies ni rastreadores · hecha con Astro</p>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--color-border); padding: clamp(3rem, 6vw, 5rem) 0 2rem; background: var(--color-bg); position: relative; }
+  .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 2rem; align-items: start; }
+  .foot__name { font: 700 clamp(1.4rem, 2.5vw, 1.9rem)/1.05 var(--font-display); letter-spacing: var(--tracking-display); text-transform: uppercase; margin: 0 0 .6rem; max-width: 14ch; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  nav a { text-decoration: none; font-size: .95rem; }
+  .stamp { display: block; width: 7.5rem; aspect-ratio: 1; animation: spin 18s linear infinite; text-decoration: none; }
+  .stamp:hover { animation-duration: 6s; }
+  .stamp text { font: 600 7.2px var(--font-mono); fill: var(--color-text); text-transform: uppercase; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .foot__legal { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed var(--color-border); }
+  @media (max-width: 860px) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stamp { width: 6rem; } }
+</style>

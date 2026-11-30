@@ -1,0 +1,67 @@
+---
+// Proyectos: título fijo a la izquierda; herramientas, webs y "otros" avanzan a la derecha.
+import { tools, webs, others } from "../site";
+import ProjectCard from "./ProjectCard.astro";
+---
+<section class="slide" id="proyectos" data-section-id="proyectos" aria-labelledby="proj-h">
+  <div class="container split">
+    <div class="split__sticky rv">
+      <p class="meta meta--accent">02 · Proyectos</p>
+      <h2 class="display big" id="proj-h">Lo que<br />construyo</h2>
+      <p class="intro">Herramientas que uso en cada máquina y webs hechas con el mismo cuidado que esta.</p>
+      <ol class="toc" aria-label="Índice de proyectos">
+        <li><a href="#p-herramientas"><span>01</span> Herramientas <small>{tools.length}</small></a></li>
+        <li><a href="#p-webs"><span>02</span> Webs <small>{webs.length}</small></a></li>
+        <li><a href="#p-otros"><span>03</span> Otros proyectos <small>{others.length}</small></a></li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3 class="meta group" id="p-herramientas">Herramientas</h3>
+      {tools.map((p, i) => <div class="rv"><ProjectCard p={p} index={i + 1} /></div>)}
+      <h3 class="meta group" id="p-webs">Webs</h3>
+      {webs.map((p) => <div class="rv"><ProjectCard p={p} /></div>)}
+      <a class="next rv" href="#contacto">
+        <span class="meta meta--accent">Próxima web</span>
+        <span class="next__t">Este hueco espera al siguiente proyecto.</span>
+        <span class="link-arrow">¿Lo hablamos? <span aria-hidden="true">→</span></span>
+      </a>
+      <h3 class="meta group" id="p-otros">Otros proyectos</h3>
+      <div class="others">
+        {others.map((p) => <div class="rv"><ProjectCard p={p} compact /></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .big { font-size: var(--text-display-lg); margin-top: 1rem; }
+  .intro { color: var(--color-text-muted); max-width: 34ch; margin: 1.25rem 0 2rem; }
+  .toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
+  .toc a { display: grid; grid-template-columns: 2.5rem 1fr auto; padding: .85rem 0; border-bottom: 1px solid var(--color-border); text-decoration: none; font-weight: 600; transition: padding var(--duration-slow) var(--ease-expo), color var(--duration-base); }
+  .toc a:hover { padding-left: .5rem; }
+  .toc span, .toc small { font: 500 .75rem/1.6 var(--font-mono); color: var(--color-accent-text); }
+  .toc small { color: var(--color-text-muted); }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .group { margin: 1.5rem 0 0; scroll-margin-top: 6rem; }
+  .group:first-child { margin-top: 0; }
+  .next { display: grid; gap: .6rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); text-decoration: none; transition: border-color var(--duration-base), background var(--duration-base); }
+  .next:hover { border-color: var(--color-accent); background: color-mix(in oklch, var(--color-accent) 6%, transparent); }
+  .next__t { font: 600 clamp(1.15rem, 2vw, 1.4rem)/1.3 var(--font-display); }
+  .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; }
+  .others > div { display: grid; }
+  @media (max-width: 860px) { .toc { display: none; } }
+</style>
+
+<script>
+  import { RM } from "../scripts/ui";
+  if (!RM && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((c) => {
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--mx", `${x * 100}%`); c.style.setProperty("--my", `${y * 100}%`);
+        c.style.setProperty("--ry", `${(x - 0.5) * 5}deg`); c.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+      });
+      c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+    });
+  }
+</script>

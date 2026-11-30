@@ -1,0 +1,27 @@
+---
+// Sobre mí: título fijo a la izquierda (sticky, como superlist) y texto + terminal a la derecha.
+import { texts } from "../site";
+import Terminal from "./Terminal.astro";
+import type { Machine } from "../lib/machines";
+interface Props { machines: Machine[] }
+---
+<section class="slide slide--alt" id="sobre-mi" data-section-id="inicio" aria-labelledby="about-h">
+  <div class="container split">
+    <div class="split__sticky rv">
+      <p class="meta meta--accent">01 · Sobre mí</p>
+      <h2 class="display big" id="about-h">who<br />ami</h2>
+    </div>
+    <div class="col">
+      <p class="lead rv">{texts.aboutLead}</p>
+      <p class="body rv">{texts.aboutBody}</p>
+      <div class="rv"><Terminal machines={Astro.props.machines} /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .big { font-size: var(--text-display-lg); margin-top: 1rem; }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .lead { font: 500 clamp(1.3rem, 2.4vw, 1.9rem)/1.35 var(--font-display); letter-spacing: -.01em; margin: 0; }
+  .body { color: var(--color-text-muted); font-size: 1.05rem; margin: 0; max-width: 58ch; }
+</style>

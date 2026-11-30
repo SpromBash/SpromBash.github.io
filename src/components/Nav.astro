@@ -1,0 +1,52 @@
+---
+// Menú numerado compartido (design-tokens/nav.json). En móvil, barra fija abajo, al alcance del pulgar.
+import { site } from "../site";
+const here = Astro.url.pathname;
+const isHome = here === "/" || here === "/index.html";
+// En el portfolio, /#inicio → #inicio en la portada; /htb-writeups/ es otro sitio → URL absoluta
+const href = (h: string) => (h.startsWith("/htb-writeups") ? site.url + h : isHome && h.startsWith("/#") ? h.slice(1) : h);
+const { brand, nav } = site.nav;
+---
+<header class="nav" data-nav>
+  <div class="container nav__in">
+    <a class="brand" href={isHome ? "#inicio" : "/"}>{brand.label}<b>{brand.accent}</b>{brand.suffix}<span class="sr-only">, inicio</span></a>
+    <nav aria-label="Principal">
+      <ol>
+        {nav.map((i) => (
+          <li><a href={href(i.href)} data-section={i.section} aria-current={isHome && i.n === "01" ? "true" : undefined}><span aria-hidden="true">{i.n}</span>{i.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Cambiar a tema claro" title="Cambiar tema">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<style>
+  /* El desenfoque va en ::before: un backdrop-filter en .nav crearía un bloque contenedor
+     y la barra fija de móvil (ol) dejaría de pegarse al borde inferior de la pantalla. */
+  .nav { position: fixed; inset: 0 0 auto; z-index: var(--z-nav); padding: .85rem 0; }
+  .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: color-mix(in oklch, var(--color-bg) 80%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in oklch, var(--color-border) 60%, transparent); transition: opacity var(--duration-base); }
+  .nav:global(.is-scrolled)::before { opacity: 1; }
+  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { font: 700 1rem/1 var(--font-mono); text-decoration: none; letter-spacing: .02em; padding: .5rem 0; }
+  .brand b { color: var(--color-accent-text); font-weight: 700; margin: 0 .15rem; }
+  ol { display: flex; gap: clamp(.75rem, 2.5vw, 2rem); list-style: none; margin: 0; padding: 0; }
+  ol a { display: inline-flex; gap: .45rem; align-items: baseline; text-decoration: none; font: 500 .875rem/1 var(--font-body); padding: .6rem 0; position: relative; }
+  ol a span { font: 500 .7rem/1 var(--font-mono); color: var(--color-accent-text); }
+  ol a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .25rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--duration-slow) var(--ease-expo); }
+  ol a:hover::after, ol a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+  .theme { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; transition: border-color var(--duration-base), transform var(--duration-slow) var(--ease-expo); }
+  .theme:hover { border-color: var(--color-accent); transform: rotate(20deg); }
+  .theme svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  :global([data-theme="dark"]) .moon, :global([data-theme="light"]) .sun { display: none; }
+  @media (max-width: 760px) {
+    ol { position: fixed; inset: auto 0 0; justify-content: space-around; padding: .4rem .5rem calc(.4rem + env(safe-area-inset-bottom)); background: color-mix(in oklch, var(--color-bg) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--color-border); gap: 0; }
+    ol li { flex: 1; }
+    ol a { flex-direction: column; align-items: center; gap: .25rem; font-size: .75rem; padding: .45rem 0; width: 100%; min-height: 44px; justify-content: center; }
+    ol a::after { left: 30%; right: 30%; bottom: .15rem; }
+    :global(body) { padding-bottom: 4.25rem; }
+  }
+</style>

@@ -1,0 +1,48 @@
+name: Deploy site
+
+# Construye el portfolio (Astro) y lo publica en GitHub Pages.
+#  - push a main: cada cambio del portfolio.
+#  - cron diario: vuelve a descargar machines.json de htb-writeups, así un writeup nuevo
+#    aparece aquí solo, sin tocar este repo.
+#  - workflow_dispatch: botón "Run workflow" en la pestaña Actions para forzarlo a mano.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"   # 05:17 UTC (06:17 en Canarias en invierno); minuto impar para evitar la hora punta de Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24          # Astro 7 necesita Node >= 22.23
+          cache: npm
+      - run: npm ci
+      - run: npx astro check        # tipos y plantillas sin errores
+      - run: npm run build          # descarga machines.json; si falla, usa src/data/machines.cache.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
