@@ -12,10 +12,9 @@ on:
     - cron: "17 5 * * *"   # 05:17 UTC (06:17 en Canarias en invierno); minuto impar para evitar la hora punta de Actions
   workflow_dispatch:
 
+# Mínimo por defecto; solo el job deploy puede publicar en Pages.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -25,24 +24,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24          # Astro 7 necesita Node >= 22.23
           cache: npm
       - run: npm ci
       - run: npx astro check        # tipos y plantillas sin errores
       - run: npm run build          # descarga machines.json; si falla, usa src/data/machines.cache.json
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write      # publicar el artefacto en GitHub Pages
+      id-token: write   # OIDC que exige deploy-pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
