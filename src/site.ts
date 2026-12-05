@@ -75,6 +75,17 @@ export const tools: Project[] = [
     stack: ["Python", "TLS", "HTTP", "Linux"], repo: "https://github.com/SPROMbash/config-audit",
   },
   {
+    id: "router-audit", name: "router-audit", kind: "Herramienta", status: "Nueva", statusTone: "ok",
+    summary: "Skill de Claude Code que audita y optimiza el wifi de un router doméstico sin riesgos.",
+    details: [
+      "Primero solo lee; después, un cambio cada vez con OK, verificación y forma de deshacerlo",
+      "Las contraseñas nunca pasan por la IA: las escribe el usuario en el panel",
+      "Medidas de referencia en PowerShell y Bash, plantillas e informe antes/después",
+      "Caso real: de 31 a 528 Mb por wifi con tres ajustes",
+    ],
+    stack: ["Claude Code", "PowerShell", "Bash", "Wi-Fi"], repo: "https://github.com/SPROMbash/router-audit",
+  },
+  {
     id: "swarmhound", name: "swarmhound", kind: "Herramienta", status: "En desarrollo · privado", statusTone: "dev",
     summary: "Escáner multiagente de vulnerabilidades web para bug bounty autorizado.",
     details: [
@@ -97,6 +108,17 @@ export const webs: Project[] = [
     ],
     stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/SPROMbash/Cenco-Website", demo: "https://sprombash.github.io/Cenco-Website/",
     note: "No desplegada por la empresa: la demo solo enseña el trabajo",
+  },
+  {
+    id: "claudia-navarro", name: "Claudia Navarro", kind: "Web", status: "Demo · en evolución", statusTone: "info",
+    summary: "Web para una fisioterapeuta de La Laguna: pedir cita por WhatsApp en un toque desde cualquier punto de la página.",
+    details: [
+      "«¿Dónde te duele?»: mapa corporal interactivo que traduce las especialidades a la duda real del paciente",
+      "Lighthouse 100 en las cuatro categorías, modo claro/oscuro y alternativa a cada animación",
+      "Sin cookies propias ni formularios con datos de salud; CSP con hashes en cada página",
+    ],
+    stack: ["Astro", "Tailwind", "TypeScript"], repo: "https://github.com/SPROMbash/claudia-navarro", demo: "https://sprombash.github.io/claudia-navarro/",
+    note: "Demo con datos de ejemplo hasta tener los reales",
   },
 ];
 
