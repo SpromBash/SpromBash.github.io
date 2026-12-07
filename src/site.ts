@@ -1,5 +1,5 @@
 // Contenido del portfolio. Es el ÚNICO sitio donde se cambian textos, proyectos y enlaces.
-// Todo lo que se dice aquí sale de los repos públicos de SPROMbash (verificable).
+// Todo lo que se dice aquí sale de los repos públicos de SpromBash (verificable).
 // Las máquinas NO están aquí: se leen de htb-writeups (src/lib/machines.ts).
 import nav from "../design-tokens/nav.json";
 
@@ -9,14 +9,14 @@ export const site = {
   base: "/",
   name: "Tecén",
   fullName: "Tecén Díaz Quintana",
-  handle: "SPROMbash",
+  handle: "SpromBash",
   place: "Tenerife",
   title: "Tecén Díaz Quintana · seguridad ofensiva y desarrollo web",
   description:
     "Portfolio de Tecén Díaz Quintana, desde Tenerife: writeups de Hack The Box con el razonamiento completo, herramientas de seguridad propias y webs rápidas y accesibles.",
   nav,
   links: {
-    github: "https://github.com/SPROMbash",
+    github: "https://github.com/SpromBash",
     linkedin: "https://www.linkedin.com/in/tecen-diaz",
     writeups: "https://sprombash.github.io/htb-writeups/",
   },
@@ -61,7 +61,7 @@ export const tools: Project[] = [
       "nmap en dos fases: barrido completo y -sCV solo en los puertos abiertos",
       "Genera el esqueleto del writeup con puertos y versiones ya rellenos",
     ],
-    stack: ["Python", "nmap", "CLI"], repo: "https://github.com/SPROMbash/htb-scaffolder",
+    stack: ["Python", "nmap", "CLI"], repo: "https://github.com/SpromBash/htb-scaffolder",
   },
   {
     id: "config-audit", name: "config-audit", kind: "Herramienta", status: "Estable", statusTone: "ok",
@@ -72,7 +72,7 @@ export const tools: Project[] = [
       "Linux: SUID/SGID (GTFOBins), sudoers, cron, PATH escribible y SSH",
       "Cada hallazgo con su severidad y cómo corregirlo",
     ],
-    stack: ["Python", "TLS", "HTTP", "Linux"], repo: "https://github.com/SPROMbash/config-audit",
+    stack: ["Python", "TLS", "HTTP", "Linux"], repo: "https://github.com/SpromBash/config-audit",
   },
   {
     id: "router-audit", name: "router-audit", kind: "Herramienta", status: "Nueva", statusTone: "ok",
@@ -83,7 +83,7 @@ export const tools: Project[] = [
       "Medidas de referencia en PowerShell y Bash, plantillas e informe antes/después",
       "Caso real: de 31 a 528 Mb por wifi con tres ajustes",
     ],
-    stack: ["Claude Code", "PowerShell", "Bash", "Wi-Fi"], repo: "https://github.com/SPROMbash/router-audit",
+    stack: ["Claude Code", "PowerShell", "Bash", "Wi-Fi"], repo: "https://github.com/SpromBash/router-audit",
   },
   {
     id: "swarmhound", name: "swarmhound", kind: "Herramienta", status: "En desarrollo · privado", statusTone: "dev",
@@ -106,7 +106,7 @@ export const webs: Project[] = [
       "Catálogo con filtros, galería accesible con <dialog> y presupuesto por WhatsApp",
       "Mapa que solo se carga (y pone cookies) si el visitante lo pide",
     ],
-    stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/SPROMbash/Cenco-Website", demo: "https://sprombash.github.io/Cenco-Website/",
+    stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/SpromBash/Cenco-Website", demo: "https://sprombash.github.io/Cenco-Website/",
     note: "No desplegada por la empresa: la demo solo enseña el trabajo",
   },
   {
@@ -117,7 +117,7 @@ export const webs: Project[] = [
       "Lighthouse 100 en las cuatro categorías, modo claro/oscuro y alternativa a cada animación",
       "Sin cookies propias ni formularios con datos de salud; CSP con hashes en cada página",
     ],
-    stack: ["Astro", "Tailwind", "TypeScript"], repo: "https://github.com/SPROMbash/claudia-navarro", demo: "https://sprombash.github.io/claudia-navarro/",
+    stack: ["Astro", "Tailwind", "TypeScript"], repo: "https://github.com/SpromBash/claudia-navarro", demo: "https://sprombash.github.io/claudia-navarro/",
     note: "Demo con datos de ejemplo hasta tener los reales",
   },
 ];
@@ -127,13 +127,13 @@ export const others: Project[] = [
     id: "peakperformance", name: "PeakPerformance", kind: "App", status: "Android", statusTone: "info",
     summary: "App de fitness en Kotlin: cuentas, rutinas personalizadas y comandos de voz, con los datos en SQLite local.",
     details: ["Contraseñas con PBKDF2: sal aleatoria por usuario y 120 000 iteraciones", "Consultas parametrizadas en toda la base de datos", "Diseñada antes en Figma: pantallas, wireframes y estilo visual"],
-    stack: ["Kotlin", "Android", "SQLite"], repo: "https://github.com/SPROMbash/PeakPerformance",
+    stack: ["Kotlin", "Android", "SQLite"], repo: "https://github.com/SpromBash/PeakPerformance",
   },
   {
     id: "inventario-dad", name: "Inventario-DAD", kind: "App", status: "Escritorio", statusTone: "info",
     summary: "Inventario de un centro educativo por aulas: productos con EAN-13 y RFID, y registro de entradas y salidas.",
     details: ["CRUD de aulas, categorías, productos y marcajes", "Consultas con JPQL parametrizado", "Arquitectura con DAO genérico"],
-    stack: ["Java", "JavaFX", "Hibernate", "MySQL"], repo: "https://github.com/SPROMbash/Inventario-DAD",
+    stack: ["Java", "JavaFX", "Hibernate", "MySQL"], repo: "https://github.com/SpromBash/Inventario-DAD",
   },
 ];
 

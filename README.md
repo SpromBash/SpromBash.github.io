@@ -2,7 +2,7 @@
 
 Portfolio de (SpromBash): seguridad ofensiva, herramientas propias y desarrollo web.
 
-🌐 **https://sprombash.github.io** · writeups en **https://sprombash.github.io/htb-writeups/** ([repo](https://github.com/SPROMbash/htb-writeups))
+🌐 **https://sprombash.github.io** · writeups en **https://sprombash.github.io/htb-writeups/** ([repo](https://github.com/SpromBash/htb-writeups))
 
 Las dos webs comparten el sistema de diseño, el menú y el pie (`design-tokens/`), así que se ven como una sola.
 
