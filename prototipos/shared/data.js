@@ -1,4 +1,4 @@
-// Contenido de los prototipos. Todo sale de los repos públicos de SPROMbash y del
+// Contenido de los prototipos. Todo sale de los repos públicos de SpromBash y del
 // front-matter de htb-writeups (machines/*/README.md). Lo que falta va como [MARCADOR].
 // En la fase 2 las máquinas no se escriben aquí: se leen del JSON que publique htb-writeups.
 window.SITE = {
@@ -6,7 +6,7 @@ window.SITE = {
   fullName: "[NOMBRE COMPLETO]",
   place: "Tenerife",
   links: {
-    github: "https://github.com/SPROMbash",
+    github: "https://github.com/SpromBash",
     linkedin: "https://www.linkedin.com/in/tecen-diaz",
     writeups: "https://sprombash.github.io/htb-writeups/",
   },
@@ -14,11 +14,11 @@ window.SITE = {
     { id: "htb-scaffolder", name: "htb-scaffolder", kind: "Herramienta", status: "Estable",
       summary: "Prepara una máquina de Hack The Box con un solo comando.",
       details: ["Crea el espacio de trabajo: scans, notas, exploits y capturas", "nmap en dos fases: barrido completo y -sCV solo en los puertos abiertos", "Genera el esqueleto del writeup con puertos y versiones ya rellenos"],
-      stack: ["Python", "nmap", "CLI"], repo: "https://github.com/SPROMbash/htb-scaffolder" },
+      stack: ["Python", "nmap", "CLI"], repo: "https://github.com/SpromBash/htb-scaffolder" },
     { id: "config-audit", name: "config-audit", kind: "Herramienta", status: "Estable",
       summary: "Auditoría de configuración de seguridad. Solo lectura, para objetivos autorizados.",
       details: ["Cabeceras HTTP: HSTS, análisis real de CSP, clickjacking, CORS y cookies", "TLS: protocolos, cifrados débiles, forward secrecy y certificado", "Linux: SUID/SGID (GTFOBins), sudoers, cron, PATH escribible y SSH", "Cada hallazgo con su severidad y cómo corregirlo"],
-      stack: ["Python", "TLS", "HTTP", "Linux"], repo: "https://github.com/SPROMbash/config-audit" },
+      stack: ["Python", "TLS", "HTTP", "Linux"], repo: "https://github.com/SpromBash/config-audit" },
     { id: "swarmhound", name: "swarmhound", kind: "Herramienta", status: "En desarrollo",
       summary: "Escáner multiagente de vulnerabilidades web para bug bounty autorizado.",
       details: ["Recon → enumeración → detección → PoC mínima no destructiva → validación → informe", "No envía nada sin un alcance válido y --authorized explícito", "Informes para HackerOne/Bugcrowd y SARIF para CI"],
@@ -28,7 +28,7 @@ window.SITE = {
     { id: "cenco", name: "Cenco-Website", kind: "Web", status: "Propuesta",
       summary: "Propuesta de rediseño para una empresa de regalo promocional de La Laguna. HTML, CSS y JS sin frameworks.",
       details: ["~4 MB de imágenes → ~260 KB en WebP, cero dependencias JS", "Catálogo con filtros, galería accesible con <dialog> y presupuesto por WhatsApp", "Mapa que solo carga (y pone cookies) si el visitante lo pide"],
-      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/SPROMbash/Cenco-Website", demo: "https://sprombash.github.io/Cenco-Website/",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/SpromBash/Cenco-Website", demo: "https://sprombash.github.io/Cenco-Website/",
       note: "Propuesta personal, no desplegada por la empresa" },
   ],
   // Front-matter real de htb-writeups (ordenadas de más reciente a más antigua)

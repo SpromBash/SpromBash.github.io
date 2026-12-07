@@ -74,7 +74,7 @@
       whoami: () => `uid=1000(tecen) gid=1000(tecen) groups=pentest,tooling,web\n<span class="t-muted">Rompo cosas en laboratorio y después escribo por qué se rompieron.\nDesde ${S.place}.</span>`,
       projects: () => [...S.tools, ...S.webs].map((p) => `<span class="t-hl">${p.name.padEnd(16)}</span>${p.repo ? link(p.repo, "repo ↗") : `<span class="t-muted">${p.note}</span>`}\n  <span class="t-muted">${esc(p.summary)}</span>`).join("\n"),
       writeups: () => S.machines.map((m) => `${m.date}  ${link(S.links.writeups + m.slug + "/", m.title.padEnd(10))}  <span class="t-muted">${m.os} · ${m.difficulty}</span>`).join("\n") + `\n<span class="t-muted">→ todas en </span>${link(S.links.writeups, "/htb-writeups/")}`,
-      contact: () => `linkedin  ${link(S.links.linkedin, "in/tecen-diaz")}\ngithub    ${link(S.links.github, "SPROMbash")}`,
+      contact: () => `linkedin  ${link(S.links.linkedin, "in/tecen-diaz")}\ngithub    ${link(S.links.github, "SpromBash")}`,
       ls: () => `proyectos/  writeups/  contacto.txt`,
       "cat contacto.txt": () => cmds.contact(),
       clear: () => (out.innerHTML = "", null),

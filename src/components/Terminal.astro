@@ -52,7 +52,7 @@ const cmds = ["whoami", "projects", "writeups", "contact", "help"];
       whoami: () => `uid=1000(tecen) gid=1000(tecen) groups=pentest,tooling,web\n<span class="t-muted">Rompo cosas en laboratorio y después escribo por qué se rompieron.\nDesde ${D.place}.</span>`,
       projects: () => D.projects.map((p) => `<span class="t-hl">${esc(p.name)}</span>  ${p.repo ? link(p.repo, "repo ↗") : `<span class="t-muted">${esc(p.status.toLowerCase())}</span>`}\n  <span class="t-muted">${esc(p.summary)}</span>`).join("\n"),
       writeups: () => D.machines.map((m) => `${m.date}  ${link(m.url, m.title)}  <span class="t-muted">${m.os} · ${m.difficulty}</span>`).join("\n") + `\n<span class="t-muted">→ todas en </span>${link(D.links.writeups, "/htb-writeups/")}`,
-      contact: () => `linkedin  ${link(D.links.linkedin, "in/tecen-diaz")}\ngithub    ${link(D.links.github, "SPROMbash")}`,
+      contact: () => `linkedin  ${link(D.links.linkedin, "in/tecen-diaz")}\ngithub    ${link(D.links.github, "SpromBash")}`,
       ls: () => "proyectos/  writeups/  contacto.txt",
       "cat contacto.txt": () => C.contact(),
       clear: () => { out.innerHTML = ""; return null; },
