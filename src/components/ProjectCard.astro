@@ -19,6 +19,7 @@ const tone = p.statusTone === "dev" ? "status--dev" : p.statusTone === "info" ? 
   <div class="card__foot">
     {p.note ? <span class="meta">{p.note}</span> : <span class="meta">{p.repo ? "Código abierto" : "Repositorio privado"}</span>}
     <span class="links">
+      {p.live && <a class="link-arrow" href={p.live}>Ver web <span aria-hidden="true">↗</span><span class="sr-only"> de {p.name}</span></a>}
       {p.demo && <a class="link-arrow" href={p.demo}>Ver demo <span aria-hidden="true">↗</span><span class="sr-only"> de {p.name}</span></a>}
       {p.repo && <a class="link-arrow" href={p.repo}>GitHub <span aria-hidden="true">↗</span><span class="sr-only"> · repositorio de {p.name}</span></a>}
     </span>

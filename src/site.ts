@@ -49,6 +49,7 @@ export interface Project {
   stack: string[];
   repo?: string;
   demo?: string;
+  live?: string; // web real en producción (enlace «Ver web»)
   note?: string;
 }
 
@@ -98,6 +99,17 @@ export const tools: Project[] = [
 ];
 
 export const webs: Project[] = [
+  {
+    id: "tenerife-fitclub", name: "Tenerife FitClub", kind: "Web", status: "En producción · cliente real", statusTone: "ok",
+    summary: "Web de un club de entrenamiento en grupo que abre en La Cuesta (La Laguna): del QR del folleto a la preinscripción por WhatsApp en un toque.",
+    details: [
+      "Pensada para quien nunca ha pisado un gimnasio: los miedos de empezar, respondidos uno a uno",
+      "Identidad de neón de la marca FitClub: aro de luz en el logo, degradado y cinta inclinada",
+      "Despliegue completo: dominio propio, Cloudflare, HTTPS, textos legales (LSSI/RGPD), ficha de Google y folleto A5 con QR",
+    ],
+    stack: ["Astro", "Tailwind", "TypeScript", "Cloudflare"], live: "https://tenerifefitclub.com",
+    note: "Encargo real · código privado",
+  },
   {
     id: "cenco", name: "Cenco-Website", kind: "Web", status: "Propuesta personal", statusTone: "info",
     summary: "Propuesta de rediseño para una empresa de regalo promocional de La Laguna. HTML, CSS y JavaScript, sin frameworks.",
