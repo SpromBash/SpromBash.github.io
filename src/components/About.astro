@@ -1,26 +1,51 @@
 ---
 // Sobre mí: título fijo a la izquierda (sticky, como superlist) y texto + terminal a la derecha.
-import { texts } from "../site";
+import { texts, site, tools, webs } from "../site";
 import Terminal from "./Terminal.astro";
 import type { Machine } from "../lib/machines";
 interface Props { machines: Machine[] }
+const { machines } = Astro.props;
+const latest = machines[0];
+// Ficha bajo el título: todo se calcula del contenido real, nada escrito a mano.
+const facts = [
+  { k: "Base", v: site.place },
+  { k: "Writeups", v: `${machines.length} máquinas de Hack The Box`, href: site.links.writeups },
+  { k: "Herramientas", v: `${tools.length} propias, en GitHub`, href: site.links.github },
+  { k: "Webs y apps", v: `${webs.length} diseñadas y programadas` },
+  ...(latest ? [{ k: "Última máquina", v: `${latest.title} · ${latest.os}`, href: latest.url }] : []),
+];
 ---
 <section class="slide slide--alt" id="sobre-mi" data-section-id="inicio" aria-labelledby="about-h">
   <div class="container split">
     <div class="split__sticky rv">
       <p class="meta meta--accent">01 · Sobre mí</p>
       <h2 class="display big" id="about-h">who<br />ami</h2>
+      <dl class="facts">
+        {facts.map((f) => (
+          <div><dt>{f.k}</dt><dd>{f.href ? <a href={f.href}>{f.v} <span aria-hidden="true">↗</span></a> : f.v}</dd></div>
+        ))}
+      </dl>
     </div>
     <div class="col">
       <p class="lead rv">{texts.aboutLead}</p>
       <p class="body rv">{texts.aboutBody}</p>
-      <div class="rv"><Terminal machines={Astro.props.machines} /></div>
+      <div class="rv"><Terminal machines={machines} /></div>
     </div>
   </div>
 </section>
 
 <style>
   .big { font-size: var(--text-display-lg); margin-top: 1rem; }
+  .facts { margin: 2.25rem 0 0; max-width: 26rem; }
+  .facts div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; padding: .85rem 0; border-top: 1px solid var(--color-border); }
+  .facts div:last-child { border-bottom: 1px solid var(--color-border); }
+  .facts dt { font: 500 .78rem/1.3 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .facts dd { margin: 0; font: 600 1.05rem/1.3 var(--font-display); }
+  .facts a { color: var(--color-text); text-decoration: none; transition: color var(--duration-base); }
+  .facts a span { display: inline-block; color: var(--color-accent-text); transition: transform var(--duration-slow) var(--ease-expo); }
+  .facts a:hover { color: var(--color-accent-text); }
+  .facts a:hover span { transform: translate(2px, -2px); }
+  .facts a:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 3px; border-radius: 2px; }
   .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .lead { font: 500 clamp(1.3rem, 2.4vw, 1.9rem)/1.35 var(--font-display); letter-spacing: -.01em; margin: 0; }
   .body { color: var(--color-text-muted); font-size: 1.05rem; margin: 0; max-width: 58ch; }
