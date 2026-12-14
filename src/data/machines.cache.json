@@ -1,8 +1,24 @@
 {
   "version": 1,
-  "generated": "2026-12-13T02:41:59.443Z",
+  "generated": "2026-12-14T00:04:11.307Z",
   "site": "https://sprombash.github.io/htb-writeups/",
   "machines": [
+    {
+      "slug": "unified",
+      "title": "Unified",
+      "os": "Linux",
+      "difficulty": "Very Easy",
+      "platform": "Starting Point",
+      "date": "2026-12-14",
+      "techniques": [
+        "Log4Shell (CVE-2021-44228)",
+        "Rogue JNDI/LDAP",
+        "MongoDB without auth",
+        "Admin hash replacement",
+        "Credentials in app panel"
+      ],
+      "url": "https://sprombash.github.io/htb-writeups/unified/"
+    },
     {
       "slug": "archetype",
       "title": "Archetype",
